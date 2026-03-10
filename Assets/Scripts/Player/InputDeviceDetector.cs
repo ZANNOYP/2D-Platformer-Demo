@@ -1,38 +1,35 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 /// <summary>
 /// 输入设备判断
 /// </summary>
 public class InputDeviceDetector : MonoBehaviour
 {
-    // 使用控制器
     public bool usingGamepad;
     public bool changeInput;
 
     private void OnEnable()
     {
-        InputSystem.onActionChange += OnActionChange;
+        InputSystem.onEvent += OnInputEvent;
     }
 
     private void OnDisable()
     {
-        InputSystem.onActionChange -= OnActionChange;
+        InputSystem.onEvent -= OnInputEvent;
     }
 
-    private void OnActionChange(object obj, InputActionChange change)
+    private void OnInputEvent(InputEventPtr eventPtr, InputDevice device)
     {
-        if (change != InputActionChange.ActionPerformed) return;
+        if (!eventPtr.IsA<StateEvent>() && !eventPtr.IsA<DeltaStateEvent>())
+            return;
 
-        var action = obj as InputAction;
-        if (action == null) return;
+        bool isGamepad = device is Gamepad;
 
-        bool isGamepad = action.activeControl.device is Gamepad;
-
-        // 只在设备状态变化时触发
         if (usingGamepad != isGamepad)
         {
-            changeInput = true;
             usingGamepad = isGamepad;
+            changeInput = true;
         }
         else
         {

@@ -54,33 +54,34 @@ public class UnlockVerticalState : PlayerVerticalState
     /// <returns></returns>
     private string ReplaceStr()
     {
-        if (player.ColAbility == null || player.ColAbility.GetComponent<Ability>() == null || player.inputDeviceDetector == null)
+        var ability = player.ColAbility.GetComponent<Ability>();
+        if (player.ColAbility == null || ability == null || player.inputDeviceDetector == null)
             return "";
-        string str = player.ColAbility.GetComponent<Ability>().tip.strTip;
+        string str = ability.tip.strTip;
         string replaceStr = null;
         if (player.inputDeviceDetector.usingGamepad)
         {
-            switch (player.ColAbility.GetComponent<Ability>().tip.type)
+            switch (ability.tip.type)
             {
                 case AbilityTypes.DoubleJump:
                 case AbilityTypes.WallJump:
-                    replaceStr = player.ColAbility.GetComponent<Ability>().tip.inputService.gamepadJump;
+                    replaceStr = ability.tip.inputService.gamepadJump;
                     break;
                 case AbilityTypes.Dash:
-                    replaceStr = player.ColAbility.GetComponent<Ability>().tip.inputService.gamepadDash;
+                    replaceStr = ability.tip.inputService.gamepadDash;
                     break;
             }
         }
         else
         {
-            switch (player.ColAbility.GetComponent<Ability>().tip.type)
+            switch (ability.tip.type)
             {
                 case AbilityTypes.DoubleJump:
                 case AbilityTypes.WallJump:
-                    replaceStr = player.ColAbility.GetComponent<Ability>().tip.inputService.keyboardJump;
+                    replaceStr = ability.tip.inputService.keyboardJump;
                     break;
                 case AbilityTypes.Dash:
-                    replaceStr = player.ColAbility.GetComponent<Ability>().tip.inputService.keyboardDash;
+                    replaceStr = ability.tip.inputService.keyboardDash;
                     break;
             }
         }
@@ -94,17 +95,18 @@ public class UnlockVerticalState : PlayerVerticalState
     /// <returns></returns>
     private string ReplaceReturnStr()
     {
-        if (player.ColAbility == null || player.ColAbility.GetComponent<Ability>() == null || player.inputDeviceDetector == null)
+        var ability = player.ColAbility.GetComponent<Ability>();
+        if (player.ColAbility == null || ability == null || player.inputDeviceDetector == null)
             return "";
-        string str = player.ColAbility.GetComponent<Ability>().tip.strReturnTip;
+        string str = ability.tip.strReturnTip;
         string replaceStr = null;
         if (player.inputDeviceDetector.usingGamepad)
         {
-            replaceStr = player.ColAbility.GetComponent<Ability>().tip.inputService.gamepadReturn;
+            replaceStr = ability.tip.inputService.gamepadReturn;
         }
         else
         {
-            replaceStr = player.ColAbility.GetComponent<Ability>().tip.inputService.keyboardReturn;
+            replaceStr = ability.tip.inputService.keyboardReturn;
         }
         str = str.Replace("/", replaceStr);
         return str;

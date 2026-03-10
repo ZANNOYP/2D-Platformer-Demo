@@ -52,6 +52,7 @@ public class IdleVerticalState : PlayerVerticalState
         {
             if (player.playerCondition.CanUnlockAbility)
             {
+                Debug.Log("能力解锁");
                 player.playerInput.ResetGetAbilityInput();
                 player.stateMachine.ChangeVerticalState(VerticalState.Unlock);
                 player.stateMachine.ChangeHorizontalState(HorizontalState.Unlock);
