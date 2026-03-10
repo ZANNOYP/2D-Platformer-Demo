@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 709af5b0001f4fc40bb0450b8b48a383, type: 3}
+  m_Name: DoubleJump Tip
+  m_EditorClassIdentifier: 
+  abilityName: AbilityDoubleJump
+  type: 0
+  strTip: "\u8DF3\u8DC3\u540E\u53EF\u4EE5\u518D\u6B21\u6309 / \u952E\u8FDB\u884C\u4E8C\u6BB5\u8DF3"
+  strReturnTip: "\u6309 / \u952E\u8FD4\u56DE"
+  strInputTip: " \u2193 \u952E \u4E92\u52A8"
+  inputService: {fileID: 11400000, guid: b806d75c387b3b841997826f327241cc, type: 2}
